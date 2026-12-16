@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRONOS — Alta Relojería & Accesorios</title>
+
+  <!-- Tipografía Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0D10',
+            slatepanel: '#14171D',
+            subtleborder: '#232730',
+            smokewhite: '#F3F4F6',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#E6C65B',
+              dark: '#B59224',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 25px -5px rgba(212, 175, 55, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #0B0D10;
+      color: #F3F4F6;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Scrollbar refinado */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0D10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232730;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Ocultar barra de desplazamiento horizontal en filtros móviles */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animación Toast */
+    @keyframes slideUpFade {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-obsidian overflow-x-hidden">
+
+  <!-- 1. NAVBAR FIJO CON GLASSMORPHISM -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-obsidian/80 backdrop-blur-md border-b border-subtleborder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      
+      <!-- Logo Minimalista -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-full border border-gold/60 flex items-center justify-center bg-slatepanel group-hover:border-gold transition-colors">
+          <div class="w-2 h-2 rounded-full bg-gold"></div>
+        </div>
+        <span class="font-display font-bold text-lg sm:text-xl tracking-[0.22em] text-smokewhite">
+          CHRONOS
+        </span>
+      </a>
+
+      <!-- Enlaces Rápidos Centro -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
+        <a href="#mas-vendidos" class="hover:text-gold transition-colors">Más Vendidos</a>
+        <a href="#catalogo" class="hover:text-gold transition-colors">Catálogo</a>
+        <a href="#como-comprar" class="hover:text-gold transition-colors">Cómo Comprar</a>
+      </nav>
+
+      <!-- Icono Carrito con Contador -->
+      <div class="flex items-center gap-3">
+        <button 
+          onclick="toggleCart(true)" 
+          aria-label="Abrir carrito"
+          class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-slatepanel border border-subtleborder hover:border-gold/50 transition-all group"
+        >
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-smokewhite group-hover:text-gold transition-colors"></i>
+          <span class="hidden sm:inline text-xs font-medium text-gray-300 group-hover:text-smokewhite">Bolsa</span>
+          <span id="nav-cart-count" class="min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-obsidian text-xs font-bold flex items-center justify-center">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="pt-16 sm:pt-20">
+
+    <!-- 2. HERO SECTION ASIMÉTRICO -->
+    <section class="relative overflow-hidden border-b border-subtleborder">
+      <!-- Resplandor sutil ambiental -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/10 blur-[120px]"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Columna Izquierda: Propuesta de Valor (7 cols) -->
+          <div class="lg:col-span-7 space-y-6 text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slatepanel border border-subtleborder text-xs font-medium text-gold tracking-wider uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+              Colección Edición Limitada 2026
+            </div>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1] text-smokewhite">
+              Precisión mecánica que define <span class="text-gold">tu presencia.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-gray-400 max-w-xl leading-relaxed">
+              Piezas ensambladas con cristal de zafiro, acero quirúrgico 316L y calibres de alta exactitud. Diseñados para quienes valoran cada segundo con sobriedad.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a 
+                href="#catalogo" 
+                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-semibold text-sm transition-all shadow-gold-glow"
+              >
+                <span>Explorar Catálogo</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a 
+                href="#mas-vendidos" 
+                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-slatepanel hover:bg-subtleborder/80 border border-subtleborder text-smokewhite font-medium text-sm transition-all"
+              >
+                <span>Ver Más Vendidos</span>
+              </a>
+            </div>
+
+            <!-- Métricas de confianza minimalistas -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-subtleborder/80 max-w-lg">
+              <div>
+                <p class="font-display font-bold text-lg sm:text-xl text-smokewhite">316L</p>
+                <p class="text-xs text-gray-400">Acero Quirúrgico</p>
+              </div>
+              <div>
+                <p class="font-display font-bold text-lg sm:text-xl text-smokewhite">2 Años</p>
+                <p class="text-xs text-gray-400">Garantía Certificada</p>
+              </div>
+              <div>
+                <p class="font-display font-bold text-lg sm:text-xl text-smokewhite">24/48h</p>
+                <p class="text-xs text-gray-400">Entrega Asegurada</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Tarjeta Destacada del Reloj Estrella (5 cols) -->
+          <div class="lg:col-span-5">
+            <div class="relative bg-slatepanel border border-subtleborder rounded-2xl p-5 sm:p-6 shadow-2xl group">
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-md bg-gold/15 border border-gold/30 text-gold text-[11px] font-semibold uppercase tracking-wider">
+                  Pieza Insignia
+                </span>
+                <span class="text-xs text-gray-400 font-medium">Ref. CH-01</span>
+              </div>
+
+              <div 
+                onclick="openQuickView(1)"
+                class="relative aspect-square rounded-xl overflow-hidden bg-obsidian border border-subtleborder cursor-pointer"
+              >
+                <img 
+                  src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=85" 
+                  alt="Chronos Sovereign Tourbillon" 
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-obsidian/90 via-obsidian/50 to-transparent flex items-center justify-between">
+                  <span class="text-xs text-gray-300 flex items-center gap-1.5">
+                    <i data-lucide="eye" class="w-3.5 h-3.5 text-gold"></i>
+                    Clic para especificaciones
+                  </span>
+                </div>
+              </div>
+
+              <div class="mt-5 flex items-end justify-between gap-4">
+                <div>
+                  <p class="text-xs text-gold font-medium uppercase tracking-wider">Clásicos</p>
+                  <h2 class="font-display font-bold text-xl text-smokewhite mt-0.5">
+                    Chronos Sovereign Gold
+                  </h2>
+                  <p class="font-display font-bold text-2xl text-gold mt-1">$285.00</p>
+                </div>
+                <button 
+                  onclick="addToCart(1)"
+                  class="px-4 py-3 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-all shrink-0"
+                >
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Agregar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECCIÓN "LOS MÁS VENDIDOS" -->
+    <section id="mas-vendidos" class="py-16 sm:py-20 border-b border-subtleborder">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Selección Curada</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-smokewhite mt-1">
+              Los Más Vendidos
+            </h2>
+          </div>
+          <p class="text-sm text-gray-400 max-w-md">
+            Las piezas preferidas por nuestros clientes por su equilibrio entre ingeniería, durabilidad y presencia.
+          </p>
+        </div>
+
+        <!-- Grid de 3 tarjetas -->
+        <div id="bestsellers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Renderizado dinámicamente vía JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CATÁLOGO COMPLETO INTERACTIVO -->
+    <section id="catalogo" class="py-16 sm:py-20 border-b border-subtleborder">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Colección Oficial</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-smokewhite mt-1">
+              Catálogo Completo
+            </h2>
+          </div>
+
+          <!-- Barra de búsqueda en tiempo real -->
+          <div class="relative w-full lg:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input 
+              type="text" 
+              id="search-input"
+              placeholder="Buscar modelo o descripción..." 
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slatepanel border border-subtleborder text-sm text-smokewhite placeholder-gray-500 focus:outline-none focus:border-gold transition-colors"
+            />
+          </div>
+        </div>
+
+        <!-- Filtros tipo píldora -->
+        <div id="category-filters" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-6">
+          <button data-category="Todos" class="filter-pill active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-gold text-obsidian transition-all shrink-0">
+            Todos
+          </button>
+          <button data-category="Clásicos" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-slatepanel border border-subtleborder text-gray-300 hover:border-gold/50 transition-all shrink-0">
+            Clásicos
+          </button>
+          <button data-category="Deportivos" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-slatepanel border border-subtleborder text-gray-300 hover:border-gold/50 transition-all shrink-0">
+            Deportivos
+          </button>
+          <button data-category="Damas" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-slatepanel border border-subtleborder text-gray-300 hover:border-gold/50 transition-all shrink-0">
+            Damas
+          </button>
+          <button data-category="Accesorios" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-slatepanel border border-subtleborder text-gray-300 hover:border-gold/50 transition-all shrink-0">
+            Accesorios
+          </button>
+        </div>
+
+        <!-- Cuadrícula de Productos -->
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Renderizado dinámicamente vía JS -->
+        </div>
+
+        <!-- Estado vacío cuando no hay coincidencias -->
+        <div id="empty-catalog-state" class="hidden py-16 text-center bg-slatepanel/50 border border-subtleborder rounded-2xl">
+          <i data-lucide="watch" class="w-10 h-10 text-gray-500 mx-auto mb-3"></i>
+          <h3 class="font-display font-semibold text-lg text-smokewhite">No encontramos piezas con ese criterio</h3>
+          <p class="text-sm text-gray-400 mt-1">Intenta con otro término o selecciona otra categoría.</p>
+          <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-lg bg-slatepanel border border-subtleborder text-xs text-gold hover:border-gold transition-colors">
+            Restablecer filtros
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. SECCIÓN "CÓMO COMPRAR" -->
+    <section id="como-comprar" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Proceso Directo y Seguro</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-smokewhite mt-1">
+            Cómo Comprar en CHRONOS
+          </h2>
+          <p class="text-sm text-gray-400 mt-2">
+            Sin pasarelas complicadas. Selecciona tus piezas y coordina directamente con un asesor certificado.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Paso 1 -->
+          <div class="bg-slatepanel border border-subtleborder rounded-2xl p-6 sm:p-7 relative">
+            <div class="w-12 h-12 rounded-xl bg-obsidian border border-subtleborder flex items-center justify-center text-gold mb-5">
+              <i data-lucide="watch" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-bold text-gold uppercase tracking-wider">Paso 01</span>
+            <h3 class="font-display font-bold text-lg text-smokewhite mt-1">Eliges tus piezas</h3>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+              Explora el catálogo, revisa las especificaciones técnicas, elige el acabado de tu preferencia y agrégalo a tu bolsa.
+            </p>
+          </div>
+
+          <!-- Paso 2 -->
+          <div class="bg-slatepanel border border-subtleborder rounded-2xl p-6 sm:p-7 relative">
+            <div class="w-12 h-12 rounded-xl bg-obsidian border border-subtleborder flex items-center justify-center text-gold mb-5">
+              <i data-lucide="message-circle" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-bold text-gold uppercase tracking-wider">Paso 02</span>
+            <h3 class="font-display font-bold text-lg text-smokewhite mt-1">Agendas por WhatsApp</h3>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+              Completa tus datos de entrega en la bolsa y envía el resumen estructurado de tu pedido con un solo clic a nuestro canal oficial.
+            </p>
+          </div>
+
+          <!-- Paso 3 -->
+          <div class="bg-slatepanel border border-subtleborder rounded-2xl p-6 sm:p-7 relative">
+            <div class="w-12 h-12 rounded-xl bg-obsidian border border-subtleborder flex items-center justify-center text-gold mb-5">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-bold text-gold uppercase tracking-wider">Paso 03</span>
+            <h3 class="font-display font-bold text-lg text-smokewhite mt-1">Coordinas pago y entrega</h3>
+            <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+              Validamos disponibilidad inmediata, confirmas tu método de pago (Pago Móvil, Divisas o Transferencia) y recibes tu reloj en estuche original.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER MINIMALISTA -->
+  <footer class="border-t border-subtleborder bg-slatepanel/40 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-2 h-2 rounded-full bg-gold"></div>
+        <span class="font-display font-bold tracking-[0.2em] text-sm text-smokewhite">CHRONOS</span>
+      </div>
+      <p class="text-xs text-gray-500 text-center">
+        © 2026 CHRONOS Alta Relojería & Accesorios. Todos los derechos reservados.
+      </p>
+      <div class="flex items-center gap-5 text-xs text-gray-400">
+        <a href="#mas-vendidos" class="hover:text-gold transition-colors">Destacados</a>
+        <a href="#catalogo" class="hover:text-gold transition-colors">Catálogo</a>
+        <a href="#como-comprar" class="hover:text-gold transition-colors">Garantía</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 7. BOTÓN FLOTANTE DE CARRITO PARA MÓVILES -->
+  <button 
+    onclick="toggleCart(true)"
+    aria-label="Ver bolsa de compras"
+    class="md:hidden fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-gold text-obsidian font-bold shadow-2xl shadow-gold/30 active:scale-95 transition-transform"
+  >
+    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+    <span class="text-xs uppercase tracking-wider">Bolsa</span>
+    <span id="fab-cart-count" class="min-w-[20px] h-5 px-1.5 rounded-full bg-obsidian text-gold text-xs font-bold flex items-center justify-center">
+      0
+    </span>
+  </button>
+
+  <!-- 5. MODAL DE VISTA RÁPIDA (ESPECIFICACIONES) -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <!-- Backdrop -->
+    <div onclick="closeQuickView()" class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Contenedor Modal -->
+    <div class="relative z-10 w-full max-w-3xl bg-slatepanel border border-subtleborder rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <!-- Botón Cerrar -->
+      <button 
+        onclick="closeQuickView()" 
+        aria-label="Cerrar vista rápida"
+        class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-obsidian/80 border border-subtleborder flex items-center justify-center text-gray-300 hover:text-gold hover:border-gold transition-colors"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="quickview-content" class="overflow-y-auto grid grid-cols-1 md:grid-cols-2">
+        <!-- Inyectado dinámicamente vía JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER LATERAL DEL CARRITO Y CIERRE POR WHATSAPP -->
+  <div id="cart-drawer-wrapper" class="fixed inset-0 z-50 hidden">
+    <!-- Overlay oscuro -->
+    <div onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Panel lateral derecho -->
+    <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-slatepanel border-l border-subtleborder shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-out">
+      
+      <!-- Header Drawer -->
+      <div class="px-5 py-4 border-b border-subtleborder flex items-center justify-between bg-obsidian/60">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-gold"></i>
+          <h2 class="font-display font-bold text-base sm:text-lg text-smokewhite">Tu Bolsa CHRONOS</h2>
+        </div>
+        <button 
+          onclick="toggleCart(false)" 
+          aria-label="Cerrar carrito"
+          class="w-8 h-8 rounded-lg bg-slatepanel border border-subtleborder flex items-center justify-center text-gray-400 hover:text-smokewhite"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Cuerpo desplazable: Lista de items + Formulario -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        
+        <!-- Lista de productos agregados -->
+        <div id="cart-items-container" class="space-y-3">
+          <!-- Renderizado dinámicamente -->
+        </div>
+
+        <!-- Formulario corto de agendamiento -->
+        <div id="checkout-form-section" class="pt-5 border-t border-subtleborder space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-semibold text-sm text-smokewhite uppercase tracking-wider">
+              Datos de Agendamiento
+            </h3>
+            <span class="text-[11px] text-gold">Vía WhatsApp</span>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Nombre del cliente -->
+            <div>
+              <label for="customer-name" class="block text-xs font-medium text-gray-300 mb-1">
+                Nombre y Apellido <span class="text-gold">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="customer-name" 
+                placeholder="Ej. Carlos Mendoza"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-subtleborder text-sm text-smokewhite placeholder-gray-500 focus:outline-none focus:border-gold transition-colors"
+              />
+              <p id="name-error" class="hidden text-xs text-red-400 mt-1">Por favor ingresa tu nombre para agendar el pedido.</p>
+            </div>
+
+            <!-- Método de entrega -->
+            <div>
+              <label for="delivery-method" class="block text-xs font-medium text-gray-300 mb-1">
+                Método de Entrega
+              </label>
+              <select 
+                id="delivery-method"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-subtleborder text-sm text-smokewhite focus:outline-none focus:border-gold transition-colors"
+              >
+                <option value="Delivery Local">Delivery Local</option>
+                <option value="Retiro Personal">Retiro Personal</option>
+                <option value="Envío Nacional">Envío Nacional (Zoom / Tealca / MRW)</option>
+              </select>
+            </div>
+
+            <!-- Dirección o agencia -->
+            <div>
+              <label for="delivery-address" class="block text-xs font-medium text-gray-300 mb-1">
+                Dirección o Agencia de Envío
+              </label>
+              <input 
+                type="text" 
+                id="delivery-address" 
+                placeholder="Ej. Urb. El Rosal / Agencia Zoom Centro"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-subtleborder text-sm text-smokewhite placeholder-gray-500 focus:outline-none focus:border-gold transition-colors"
+              />
+            </div>
+
+            <!-- Método de pago -->
+            <div>
+              <label for="payment-method" class="block text-xs font-medium text-gray-300 mb-1">
+                Método de Pago Preferido
+              </label>
+              <select 
+                id="payment-method"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-subtleborder text-sm text-smokewhite focus:outline-none focus:border-gold transition-colors"
+              >
+                <option value="Pago Móvil">Pago Móvil</option>
+                <option value="Divisas / Efectivo">Divisas / Efectivo</option>
+                <option value="Transferencia">Transferencia Bancaria</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer fijo del Drawer: Total + Botón WhatsApp -->
+      <div class="p-5 border-t border-subtleborder bg-obsidian/90 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-gray-400">Total Estimado</span>
+          <span id="cart-total-amount" class="font-display font-bold text-2xl text-gold">$0.00</span>
+        </div>
+
+        <button 
+          onclick="checkoutWhatsApp()"
+          class="w-full py-3.5 px-5 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-gold-glow active:scale-[0.99]"
+        >
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span>Concretar Pedido por WhatsApp</span>
+        </button>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-auto md:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- LÓGICA DE APLICACIÓN (JAVASCRIPT VANILLA) -->
+  <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN Y CATÁLOGO DE PRODUCTOS (6 PIEZAS REALISTAS)
+    // =========================================================================
+    const WHATSAPP_PHONE = "TUNUMERO"; // Reemplazar con número internacional sin '+', ej: 584141234567
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Chronos Sovereign Gold",
+        category: "Clásicos",
+        price: 285.00,
+        bestseller: true,
+        image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=85",
+        description: "Caja ultrafina de 40mm en acero 316L con baño PVD oro de 18k, esfera negra mate minimalista y cristal de zafiro antirreflejos.",
+        specs: {
+          movement: "Automático Japonés Miyota 9015",
+          strap: "Cuero Italiano Becerro / Eslabones",
+          waterResistance: "5 ATM (50 metros)"
+        },
+        colors: ["Oro / Negro", "Oro / Blanco", "Acero / Azul Noche"]
+      },
+      {
+        id: 2,
+        name: "Apex Chronograph Carbon",
+        category: "Deportivos",
+        price: 340.00,
+        bestseller: true,
+        image: "https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=900&q=85",
+        description: "Cronógrafo taquimétrico de alto rendimiento con bisel cerámico unidireccional, subesferas de precisión y agujas con Super-LumiNova.",
+        specs: {
+          movement: "Cuarzo Suizo Ronda Z60",
+          strap: "Caucho FKM Vulcanizado de Alta Densidad",
+          waterResistance: "20 ATM (200 metros)"
+        },
+        colors: ["Negro Obsidiana", "Gris Titanio", "Negro / Detalles Oro"]
+      },
+      {
+        id: 3,
+        name: "Aurelia Petite Pavé",
+        category: "Damas",
+        price: 230.00,
+        bestseller: true,
+        image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=900&q=85",
+        description: "Elegancia atemporal en caja de 32mm con índices facetados a mano y brazalete de malla milanesa ajustable de tacto sedoso.",
+        specs: {
+          movement: "Cuarzo Japonés de Alta Precisión",
+          strap: "Malla Milanesa en Acero 316L",
+          waterResistance: "3 ATM (Salpicaduras / Lluvia)"
+        },
+        colors: ["Dorado Champán", "Oro Rosa", "Plata Pulida"]
+      },
+      {
+        id: 4,
+        name: "Vanguard Diver 300M",
+        category: "Deportivos",
+        price: 395.00,
+        bestseller: false,
+        image: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=900&q=85",
+        description: "Reloj herramienta de inmersión profesional con corona roscada, válvula de escape y brazalete sólido con cierre de seguridad.",
+        specs: {
+          movement: "Automático Seiko NH35A (41h reserva)",
+          strap: "Acero Inoxidable Cepillado 316L",
+          waterResistance: "30 ATM (300 metros)"
+        },
+        colors: ["Negro / Acero", "Verde Esmeralda", "Azul Abisal"]
+      },
+      {
+        id: 5,
+        name: "Heritage Moonphase 1968",
+        category: "Clásicos",
+        price: 310.00,
+        bestseller: false,
+        image: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=900&q=85",
+        description: "Complicación de fase lunar a las 6 en punto con calendario completo, índices aplicados y cristal abombado de inspiración vintage.",
+        specs: {
+          movement: "Cuarzo Suizo Moonphase Cal. 706",
+          strap: "Piel Genuina Grabado Cocodrilo",
+          waterResistance: "5 ATM (50 metros)"
+        },
+        colors: ["Marrón Coñac / Oro", "Negro / Plata"]
+      },
+      {
+        id: 6,
+        name: "Estuche Viaje & Brazalete Cuff",
+        category: "Accesorios",
+        price: 95.00,
+        bestseller: false,
+        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85",
+        description: "Set ejecutivo compuesto por estuche rígido de viaje forrado en gamuza interior para 2 relojes más brazalete minimalista en acero.",
+        specs: {
+          movement: "N/A (Accesorio de Resguardo)",
+          strap: "Cuero Vegano Premium & Acero 316L",
+          waterResistance: "Exterior Repelente al Agua"
+        },
+        colors: ["Negro Carbón / Oro", "Tabaco / Acero"]
+      }
+    ];
+
+    // =========================================================================
+    // 2. ESTADO DE LA APLICACIÓN & PERSISTENCIA (localStorage)
+    // =========================================================================
+    let cart = JSON.parse(localStorage.getItem('chronos_cart_v1')) || [];
+    let currentCategory = 'Todos';
+    let searchQuery = '';
+    let selectedModalColor = '';
+
+    function saveCart() {
+      localStorage.setItem('chronos_cart_v1', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    // =========================================================================
+    // 3. RENDERIZADO DE TARJETAS DE PRODUCTO
+    // =========================================================================
+    function createProductCardHTML(product, isBestsellerSection = false) {
+      return `
+        <article class="bg-slatepanel border border-subtleborder rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-gold/40 transition-all duration-300">
+          <div>
+            <!-- Imagen Cuadrada 1:1 -->
+            <div 
+              onclick="openQuickView(${product.id})"
+              class="relative aspect-square bg-obsidian overflow-hidden cursor-pointer"
+            >
+              <img 
+                src="${product.image}" 
+                alt="${product.name}" 
+                loading="lazy"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+              
+              ${product.bestseller ? `
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian/90 backdrop-blur-md border border-gold/40 text-gold text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1">
+                  <i data-lucide="award" class="w-3 h-3"></i>
+                  Más Vendido
+                </span>
+              ` : ''}
+
+              <button 
+                type="button"
+                aria-label="Vista rápida de ${product.name}"
+                class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-obsidian/85 backdrop-blur-md border border-subtleborder text-smokewhite opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:border-gold hover:text-gold flex items-center justify-center transition-all"
+              >
+                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Info -->
+            <div class="p-5 pb-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-gold">${product.category}</span>
+                <span class="text-xs text-gray-500">${product.colors.length} acabados</span>
+              </div>
+              <h3 
+                onclick="openQuickView(${product.id})"
+                class="font-display font-bold text-lg text-smokewhite mt-1 cursor-pointer hover:text-gold transition-colors line-clamp-1"
+              >
+                ${product.name}
+              </h3>
+              ${!isBestsellerSection ? `
+                <p class="text-xs text-gray-400 mt-1.5 line-clamp-2 leading-relaxed">
+                  ${product.description}
+                </p>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Precio y Acción -->
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
+            <span class="font-display font-bold text-xl text-smokewhite">
+              $${product.price.toFixed(2)}
+            </span>
+            <button 
+              onclick="addToCart(${product.id})"
+              class="px-4 py-2.5 rounded-xl bg-obsidian hover:bg-gold text-smokewhite hover:text-obsidian border border-subtleborder hover:border-gold font-semibold text-xs flex items-center gap-1.5 transition-all active:scale-95"
+            >
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Agregar</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderBestsellers() {
+      const container = document.getElementById('bestsellers-grid');
+      const bestsellers = PRODUCTS.filter(p => p.bestseller).slice(0, 3);
+      container.innerHTML = bestsellers.map(p => createProductCardHTML(p, true)).join('');
+      lucide.createIcons();
+    }
+
+    function renderCatalog() {
+      const container = document.getElementById('catalog-grid');
+      const emptyState = document.getElementById('empty-catalog-state');
+
+      const filtered = PRODUCTS.filter(product => {
+        const matchesCategory = currentCategory === 'Todos' || product.category === currentCategory;
+        const query = searchQuery.toLowerCase().trim();
+        const matchesQuery = !query || 
+          product.name.toLowerCase().includes(query) || 
+          product.description.toLowerCase().includes(query) ||
+          product.category.toLowerCase().includes(query);
+        return matchesCategory && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        container.innerHTML = filtered.map(p => createProductCardHTML(p, false)).join('');
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 4. FILTROS Y BÚSQUEDA EN TIEMPO REAL
+    // =========================================================================
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Actualizar clases visuales
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+          pill.classList.remove('bg-gold', 'text-obsidian', 'active');
+          pill.classList.add('bg-slatepanel', 'border', 'border-subtleborder', 'text-gray-300');
+        });
+        btn.classList.remove('bg-slatepanel', 'border', 'border-subtleborder', 'text-gray-300');
+        btn.classList.add('bg-gold', 'text-obsidian', 'active');
+
+        currentCategory = btn.dataset.category;
+        renderCatalog();
+      });
+    });
+
+    function resetFilters() {
+      searchQuery = '';
+      currentCategory = 'Todos';
+      document.getElementById('search-input').value = '';
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        if (pill.dataset.category === 'Todos') {
+          pill.classList.remove('bg-slatepanel', 'border', 'border-subtleborder', 'text-gray-300');
+          pill.classList.add('bg-gold', 'text-obsidian', 'active');
+        } else {
+          pill.classList.remove('bg-gold', 'text-obsidian', 'active');
+          pill.classList.add('bg-slatepanel', 'border', 'border-subtleborder', 'text-gray-300');
+        }
+      });
+      renderCatalog();
+    }
+
+    // =========================================================================
+    // 5. MODAL DE VISTA RÁPIDA (ESPECIFICACIONES Y SELECTOR DE ACABADO)
+    // =========================================================================
+    function openQuickView(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      selectedModalColor = product.colors[0];
+      const modal = document.getElementById('quickview-modal');
+      const content = document.getElementById('quickview-content');
+
+      content.innerHTML = `
+        <!-- Foto grande -->
+        <div class="bg-obsidian aspect-square md:aspect-auto md:h-full relative">
+          <img 
+            src="${product.image}" 
+            alt="${product.name}" 
+            class="w-full h-full object-cover object-center"
+          />
+          ${product.bestseller ? `
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-md bg-obsidian/90 border border-gold/40 text-gold text-xs font-semibold uppercase tracking-wider">
+              Más Vendido
+            </span>
+          ` : ''}
+        </div>
+
+        <!-- Especificaciones y Selector -->
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">${product.category}</span>
+            <h3 class="font-display font-bold text-2xl text-smokewhite mt-1">${product.name}</h3>
+            <p class="font-display font-bold text-2xl text-gold mt-2">$${product.price.toFixed(2)}</p>
+            
+            <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+              ${product.description}
+            </p>
+
+            <!-- Tabla de Especificaciones Técnicas -->
+            <div class="mt-5 pt-5 border-t border-subtleborder space-y-2.5 text-xs">
+              <div class="flex justify-between gap-4">
+                <span class="text-gray-400">Movimiento:</span>
+                <span class="text-smokewhite font-medium text-right">${product.specs.movement}</span>
+              </div>
+              <div class="flex justify-between gap-4">
+                <span class="text-gray-400">Correa / Material:</span>
+                <span class="text-smokewhite font-medium text-right">${product.specs.strap}</span>
+              </div>
+              <div class="flex justify-between gap-4">
+                <span class="text-gray-400">Resistencia al Agua:</span>
+                <span class="text-smokewhite font-medium text-right">${product.specs.waterResistance}</span>
+              </div>
+            </div>
+
+            <!-- Selector de Color / Acabado -->
+            <div class="mt-5 pt-5 border-t border-subtleborder">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2.5">
+                Acabado / Color: <span id="selected-color-label" class="text-gold">${selectedModalColor}</span>
+              </label>
+              <div class="flex flex-wrap gap-2">
+                ${product.colors.map((color, idx) => `
+                  <button 
+                    type="button"
+                    onclick="selectModalColor('${color}', this)"
+                    class="color-option-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${idx === 0 ? 'bg-gold/15 border-gold text-gold' : 'bg-obsidian border-subtleborder text-gray-300 hover:border-gray-500'}"
+                  >
+                    ${color}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón Agregar -->
+          <button 
+            onclick="addToCart(${product.id}, selectedModalColor); closeQuickView();"
+            class="w-full py-3.5 px-5 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-gold-glow"
+          >
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span>Agregar a la Bolsa — $${product.price.toFixed(2)}</span>
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function selectModalColor(color, btnElement) {
+      selectedModalColor = color;
+      document.getElementById('selected-color-label').textContent = color;
+      document.querySelectorAll('.color-option-btn').forEach(btn => {
+        btn.classList.remove('bg-gold/15', 'border-gold', 'text-gold');
+        btn.classList.add('bg-obsidian', 'border-subtleborder', 'text-gray-300');
+      });
+      btnElement.classList.remove('bg-obsidian', 'border-subtleborder', 'text-gray-300');
+      btnElement.classList.add('bg-gold/15', 'border-gold', 'text-gold');
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quickview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // 6. GESTIÓN DEL CARRITO (DRAWER, CANTIDADES Y LOCALSTORAGE)
+    // =========================================================================
+    function toggleCart(open) {
+      const wrapper = document.getElementById('cart-drawer-wrapper');
+      const drawer = document.getElementById('cart-drawer');
+
+      if (open) {
+        wrapper.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          wrapper.classList.add('hidden');
+          document.body.style.overflow = '';
+        }, 300);
+      }
+    }
+
+    function addToCart(productId, chosenColor = null) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const color = chosenColor || product.colors[0];
+      const existingIndex = cart.findIndex(item => item.id === productId && item.color === color);
+
+      if (existingIndex > -1) {
+        cart[existingIndex].quantity += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          color: color,
+          quantity: 1
+        });
+      }
+
+      saveCart();
+      showToast(`"${product.name}" (${color}) agregado a tu bolsa.`);
+    }
+
+    function updateQuantity(index, delta) {
+      if (!cart[index]) return;
+      cart[index].quantity += delta;
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      saveCart();
+    }
+
+    function updateCartUI() {
+      const itemsContainer = document.getElementById('cart-items-container');
+      const navCount = document.getElementById('nav-cart-count');
+      const fabCount = document.getElementById('fab-cart-count');
+      const totalAmountEl = document.getElementById('cart-total-amount');
+
+      const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+      const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+
+      navCount.textContent = totalItems;
+      fabCount.textContent = totalItems;
+      totalAmountEl.textContent = `$${totalPrice.toFixed(2)}`;
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="py-10 px-4 text-center bg-obsidian/60 border border-subtleborder rounded-2xl">
+            <i data-lucide="shopping-bag" class="w-9 h-9 text-gray-600 mx-auto mb-2.5"></i>
+            <p class="text-sm font-medium text-smokewhite">Tu bolsa está vacía</p>
+            <p class="text-xs text-gray-400 mt-1">Explora el catálogo y elige tu próxima pieza.</p>
+          </div>
+        `;
+      } else {
+        itemsContainer.innerHTML = cart.map((item, idx) => `
+          <div class="flex gap-3.5 p-3 rounded-xl bg-obsidian border border-subtleborder items-center">
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover shrink-0 border border-subtleborder" />
+            
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-display font-semibold text-sm text-smokewhite truncate">${item.name}</h4>
+                <button 
+                  onclick="removeCartItem(${idx})" 
+                  aria-label="Eliminar producto"
+                  class="text-gray-500 hover:text-red-400 transition-colors p-0.5"
+                >
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <p class="text-[11px] text-gold mt-0.5">${item.color}</p>
+              
+              <div class="flex items-center justify-between mt-2.5">
+                <span class="font-display font-bold text-sm text-smokewhite">$${(item.price * item.quantity).toFixed(2)}</span>
+                
+                <!-- Controles + / - -->
+                <div class="flex items-center bg-slatepanel border border-subtleborder rounded-lg overflow-hidden">
+                  <button 
+                    onclick="updateQuantity(${idx}, -1)" 
+                    class="w-7 h-7 flex items-center justify-center text-gray-300 hover:text-gold hover:bg-obsidian transition-colors"
+                  >−</button>
+                  <span class="w-7 text-center text-xs font-semibold text-smokewhite">${item.quantity}</span>
+                  <button 
+                    onclick="updateQuantity(${idx}, 1)" 
+                    class="w-7 h-7 flex items-center justify-center text-gray-300 hover:text-gold hover:bg-obsidian transition-colors"
+                  >+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. CIERRE Y GENERACIÓN DE PEDIDO POR WHATSAPP
+    // =========================================================================
+    function checkoutWhatsApp() {
+      const nameInput = document.getElementById('customer-name');
+      const nameError = document.getElementById('name-error');
+      const deliveryMethod = document.getElementById('delivery-method').value;
+      const deliveryAddress = document.getElementById('delivery-address').value.trim();
+      const paymentMethod = document.getElementById('payment-method').value;
+
+      // Validación 1: Carrito no vacío
+      if (cart.length === 0) {
+        showToast("Agrega al menos un producto antes de concretar el pedido.", true);
+        return;
+      }
+
+      // Validación 2: Nombre obligatorio
+      const customerName = nameInput.value.trim();
+      if (!customerName) {
+        nameError.classList.remove('hidden');
+        nameInput.classList.add('border-red-500');
+        nameInput.focus();
+        return;
+      } else {
+        nameError.classList.add('hidden');
+        nameInput.classList.remove('border-red-500');
+      }
+
+      // Construcción estructurada del mensaje
+      let total = 0;
+      const itemsListText = cart.map((item, idx) => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+        return `${idx + 1}. *${item.name}* (${item.color}) x${item.quantity} — $${subtotal.toFixed(2)}`;
+      }).join('\n');
+
+      const message = [
+        `⌚ *NUEVO PEDIDO — CHRONOS*`,
+        `────────────────────`,
+        `👤 *Cliente:* ${customerName}`,
+        `🚚 *Entrega:* ${deliveryMethod}`,
+        `📍 *Dirección / Agencia:* ${deliveryAddress || 'A coordinar por chat'}`,
+        `💳 *Método de Pago:* ${paymentMethod}`,
+        `────────────────────`,
+        `🛍️ *Detalle de Piezas:*`,
+        itemsListText,
+        `────────────────────`,
+        `💰 *TOTAL A PAGAR: $${total.toFixed(2)}*`,
+        ``,
+        `Hola equipo CHRONOS, deseo confirmar disponibilidad y concretar este pedido.`
+      ].join('\n');
+
+      const whatsappURL = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+    }
+
+    // Limpiar error de nombre mientras escribe
+    document.getElementById('customer-name').addEventListener('input', function() {
+      if (this.value.trim()) {
+        document.getElementById('name-error').classList.add('hidden');
+        this.classList.remove('border-red-500');
+      }
+    });
+
+    // =========================================================================
+    // 8. NOTIFICACIONES TOAST & EVENTOS DE TECLADO
+    // =========================================================================
+    function showToast(text, isError = false) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast-enter pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slatepanel border ${isError ? 'border-red-500/60 text-red-200' : 'border-gold/50 text-smokewhite'} shadow-2xl text-xs sm:text-sm`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${isError ? 'bg-red-400' : 'bg-gold'} shrink-0"></span>
+        <span>${text}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.2s ease';
+        setTimeout(() => toast.remove(), 200);
+      }, 2800);
+    }
+
+    // Cerrar modales con tecla Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQuickView();
+        toggleCart(false);
+      }
+    });
+
+    // =========================================================================
+    // INICIALIZACIÓN
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBestsellers();
+      renderCatalog();
+      updateCartUI();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
